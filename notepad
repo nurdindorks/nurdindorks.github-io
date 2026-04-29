@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Nurdin & Hamba Allah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --dusty-rose: #DCAE96;
+            --dusty-rose-dark: #b88d75;
+            --cream: #FFF9F5;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: #4A4A4A;
+            overflow-x: hidden;
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(220, 174, 150, 0.3);
+        }
+
+        .btn-primary {
+            background-color: var(--dusty-rose);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: var(--dusty-rose-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float { animation: float 3s ease-in-out infinite; }
+
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 50;
+        }
+
+        .loading-spinner {
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 3px solid var(--dusty-rose);
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Music Control (Background Music) -->
+    <div class="audio-control">
+        <button id="musicToggle" class="p-3 rounded-full bg-white shadow-lg text-rose-400 hover:text-rose-600 transition-colors">
+            <i data-lucide="music" id="musicIcon"></i>
+        </button>
+        <!-- YouTube Audio Proxy or Hidden Iframe -->
+        <div id="youtubePlayer" class="hidden">
+            <iframe id="video" width="0" height="0" src="https://www.youtube.com/embed/M_xqXBsgCDw?enablejsapi=1&autoplay=1&loop=1&playlist=M_xqXBsgCDw" frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-center text-white hero-bg">
+        <div class="z-10 px-4" data-aos="fade-up" data-aos-duration="2000">
+            <h4 class="uppercase tracking-[0.3em] text-sm mb-4">The Wedding Of</h4>
+            <h1 class="font-cursive text-7xl md:text-9xl mb-4">Nurdin & Hamba Allah</h1>
+            <p class="text-lg md:text-xl font-light italic mb-8">Minggu, 12 Desember 2027</p>
+            <a href="#mempelai" class="btn-primary px-8 py-3 rounded-full text-white font-medium inline-flex items-center gap-2">
+                Buka Undangan <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Mempelai Section -->
+    <section id="mempelai" class="py-20 px-6 max-w-6xl mx-auto text-center">
+        <div data-aos="fade-up">
+            <h2 class="font-serif text-3xl md:text-4xl mb-12 text-rose-800">Mempelai Pria & Wanita</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <!-- Pria -->
+            <div data-aos="fade-right" data-aos-delay="200" class="flex flex-col items-center">
+                <div class="w-48 h-48 rounded-full overflow-hidden mb-6 border-4 border-rose-200 shadow-xl">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Nurdin" alt="Nurdin Dorks" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-cursive text-4xl mb-2 text-rose-700">Nurdin Dorks</h3>
+                <p class="text-sm text-gray-500 italic mb-4">Putra dari Bapak & Ibu Fulan</p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-rose-400 hover:text-rose-600"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-rose-400 hover:text-rose-600"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+
+            <!-- Love Divider (Desktop Only) -->
+            <div class="hidden md:flex justify-center items-center text-rose-300 absolute left-1/2 -translate-x-1/2">
+                <i data-lucide="heart" class="w-12 h-12 fill-current float"></i>
+            </div>
+
+            <!-- Wanita -->
+            <div data-aos="fade-left" data-aos-delay="400" class="flex flex-col items-center">
+                <div class="w-48 h-48 rounded-full overflow-hidden mb-6 border-4 border-rose-200 shadow-xl">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=HambaAllah" alt="Hamba Allah" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-cursive text-4xl mb-2 text-rose-700">Hamba Allah</h3>
+                <p class="text-sm text-gray-500 italic mb-4">Putri dari Bapak & Ibu Fulanah</p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-rose-400 hover:text-rose-600"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="bg-rose-50 py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div data-aos="zoom-in">
+                <i data-lucide="book-open" class="w-8 h-8 mx-auto mb-4 text-rose-400"></i>
+                <h2 class="font-serif text-3xl mb-8">Our Love Story</h2>
+                <div class="glass-card p-8 rounded-2xl shadow-sm border border-rose-100 italic text-xl text-rose-800">
+                    "Bertemu di sisi balong..."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Info -->
+    <section id="acara" class="py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-serif text-3xl md:text-4xl text-rose-800">Waktu & Lokasi Acara</h2>
+                <p class="mt-4 text-gray-600">Dengan memohon ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Akad -->
+                <div class="glass-card p-10 rounded-3xl text-center shadow-lg border-t-4 border-rose-400" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="font-serif text-2xl mb-4 text-rose-700 uppercase tracking-widest">Akad Nikah</h3>
+                    <div class="flex items-center justify-center gap-2 mb-4 text-gray-600">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                        <span>Minggu, 12 Desember 2027</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 mb-6 text-gray-600">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                        <span>09:00 WIB - Selesai</span>
+                    </div>
+                    <div class="p-4 bg-white/50 rounded-xl mb-6">
+                        <p class="font-bold">Lokasi:</p>
+                        <p>Hululewi</p>
+                    </div>
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm inline-flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i> Lihat Lokasi
+                    </button>
+                </div>
+
+                <!-- Resepsi -->
+                <div class="glass-card p-10 rounded-3xl text-center shadow-lg border-t-4 border-rose-400" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="font-serif text-2xl mb-4 text-rose-700 uppercase tracking-widest">Resepsi</h3>
+                    <div class="flex items-center justify-center gap-2 mb-4 text-gray-600">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                        <span>Minggu, 12 Desember 2027</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 mb-6 text-gray-600">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                        <span>11:00 WIB - Selesai</span>
+                    </div>
+                    <div class="p-4 bg-white/50 rounded-xl mb-6">
+                        <p class="font-bold">Lokasi:</p>
+                        <p>Cimantaja</p>
+                    </div>
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm inline-flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i> Lihat Lokasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Gift -->
+    <section class="py-20 px-6 bg-rose-50">
+        <div class="max-w-xl mx-auto text-center" data-aos="zoom-in">
+            <h2 class="font-serif text-3xl mb-4 text-rose-800">Wedding Gift</h2>
+            <p class="mb-10 text-gray-600">Doa restu Anda merupakan karunia terindah, namun jika ingin memberikan tanda kasih, Anda dapat mengirimkannya melalui:</p>
+            
+            <div class="glass-card p-8 rounded-2xl shadow-md border-rose-200">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-rose-700 uppercase tracking-widest">Bank Dana</span>
+                    <i data-lucide="credit-card" class="text-rose-400"></i>
+                </div>
+                <p class="text-2xl font-mono tracking-wider mb-2" id="accountNumber">089603015013</p>
+                <p class="text-gray-500 mb-6">a.n Nurdin Nurul Iman</p>
+                <button onclick="copyToClipboard()" class="btn-primary text-white w-full py-3 rounded-xl flex items-center justify-center gap-2">
+                    <i data-lucide="copy" class="w-4 h-4"></i> Salin Nomor Rekening
+                </button>
+                <p id="copyStatus" class="mt-2 text-sm text-green-600 hidden">Berhasil disalin!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guestbook -->
+    <section class="py-20 px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-serif text-3xl text-rose-800">Ucapan & Doa</h2>
+                <p class="mt-4 italic text-rose-600">"hallo semua nya aku akan nikah gaisss doain ya"</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl mb-8" data-aos="fade-up">
+                <form id="wishForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm mb-1">Nama</label>
+                        <input type="text" id="guestName" class="w-full p-3 rounded-lg border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-400" placeholder="Nama Anda" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-1">Pesan / Doa</label>
+                        <textarea id="guestMessage" class="w-full p-3 rounded-lg border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-400" rows="4" placeholder="Tulis doa Anda..." required></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn-primary text-white w-full py-3 rounded-lg font-medium flex items-center justify-center gap-2">
+                        <span>Kirim Ucapan</span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="wishesContainer" class="space-y-4 overflow-y-auto max-h-96 pr-2">
+                <div class="flex justify-center p-8">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-rose-900 text-white text-center">
+        <h2 class="font-cursive text-4xl mb-4">Nurdin & Hamba Allah</h2>
+        <p class="text-sm opacity-60">© 2027 Digital Invitation. Made with Love.</p>
+    </footer>
+
+    <!-- Firebase Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+     const firebaseConfig = {
+  apiKey: "AIzaSyCZbWOVuU_4s7gMxRazTshq4hem4Nii-Wo",
+  authDomain: "undangan-49b66.firebaseapp.com",
+  projectId: "undangan-49b66",
+  storageBucket: "undangan-49b66.firebasestorage.app",
+  messagingSenderId: "157280389783",
+  appId: "1:157280389783:web:da70ea0d41cdd13663b7d2",
+  measurementId: "G-NGZ0SSR2FE"
+};
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const wishesContainer = document.getElementById('wishesContainer');
+        const wishForm = document.getElementById('wishForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Path following Rule 1: /artifacts/{appId}/public/data/{collectionName}
+        const wishesCollection = collection(db, 'artifacts', appId, 'public', 'data', 'wishes');
+
+        // 1. Authenticate First (Rule 3)
+        const initAuth = async () => {
+            try {
+                await signInAnonymously(auth);
+                console.log("Authenticated anonymously");
+            } catch (error) {
+                console.error("Auth error:", error);
+            }
+        };
+
+        initAuth();
+
+        // 2. Listen for Auth Changes and Data (Rule 3 Guard)
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // Setup Real-time Listener (Rule 2: Simple Query)
+                onSnapshot(wishesCollection, (snapshot) => {
+                    wishesContainer.innerHTML = '';
+                    
+                    const wishes = [];
+                    snapshot.forEach((doc) => {
+                        wishes.push({ id: doc.id, ...doc.data() });
+                    });
+
+                    // Sort in memory as per Rule 2 (No orderBy in query)
+                    wishes.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
+
+                    if (wishes.length === 0) {
+                        wishesContainer.innerHTML = '<p class="text-center text-gray-500 italic">Belum ada ucapan. Jadilah yang pertama!</p>';
+                        return;
+                    }
+
+                    wishes.forEach(data => {
+                        const wishEl = document.createElement('div');
+                        wishEl.className = 'p-4 bg-white rounded-xl shadow-sm border-l-4 border-rose-300 transition-all hover:shadow-md';
+                        wishEl.innerHTML = `
+                            <p class="font-bold text-rose-800">${data.name}</p>
+                            <p class="text-sm text-gray-600 italic mt-1">${data.message}</p>
+                            <p class="text-[10px] text-gray-400 mt-2">${data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleString('id-ID') : 'Baru saja'}</p>
+                        `;
+                        wishesContainer.appendChild(wishEl);
+                    });
+                }, (error) => {
+                    console.error("Firestore error:", error);
+                    wishesContainer.innerHTML = '<p class="text-center text-red-400">Gagal memuat ucapan.</p>';
+                });
+            }
+        });
+
+        // 3. Handle Form Submission
+        wishForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth.currentUser) return;
+
+            const nameInput = document.getElementById('guestName');
+            const messageInput = document.getElementById('guestMessage');
+            
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<div class="loading-spinner"></div>';
+
+            try {
+                await addDoc(wishesCollection, {
+                    name: nameInput.value,
+                    message: messageInput.value,
+                    timestamp: serverTimestamp(),
+                    userId: auth.currentUser.uid
+                });
+                
+                wishForm.reset();
+            } catch (error) {
+                console.error("Error adding wish:", error);
+                const errorBox = document.createElement('p');
+                errorBox.className = 'text-red-500 text-xs mt-2';
+                errorBox.innerText = "Gagal mengirim pesan. Coba lagi.";
+                wishForm.appendChild(errorBox);
+                setTimeout(() => errorBox.remove(), 3000);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+    </script>
+
+    <script>
+        // UI Layout Scripts (AOS, Lucide, Copy, Music)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-back'
+        });
+
+        lucide.createIcons();
+
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        const video = document.getElementById('video');
+        let isPlaying = true;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                video.src = video.src.replace("autoplay=1", "autoplay=0");
+                musicIcon.setAttribute('data-lucide', 'circle-play');
+                isPlaying = false;
+            } else {
+                video.src = video.src.replace("autoplay=0", "autoplay=1");
+                musicIcon.setAttribute('data-lucide', 'music');
+                isPlaying = true;
+            }
+            lucide.createIcons();
+        });
+
+        function copyToClipboard() {
+            const accNum = "089603015013";
+            const el = document.createElement('textarea');
+            el.value = accNum;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const status = document.getElementById('copyStatus');
+            status.classList.remove('hidden');
+            setTimeout(() => {
+                status.classList.add('hidden');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
